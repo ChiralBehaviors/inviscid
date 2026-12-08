@@ -25,3 +25,6 @@ __pycache__/
 # per-module gate output written by analysis/gates.sh
 analysis/.gates/
 analysis/.pages/
+
+# LLVM coverage dumps from instrumented tools
+*.profraw
