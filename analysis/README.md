@@ -167,6 +167,19 @@ The single-unit variety study (twenty modules, `jb_c` … `jb_v`, moved
 `DumpJb.java`). Not runnable from here without their old sibling imports;
 kept as history, with their own README.
 
+## replicator/ — a side study, not the medium
+
+Bead inviscid-1z0. The magnetic replicator (Mach-Batlle et al., PRL 125,
+177204, 2020; T3 research doc 1.11.1068) taken to three dimensions: radial
+sources at the vertices of a sphere matched, harmonic by harmonic, to the
+exterior field of a dipole outside it. It borrows the jitterbug's vertex
+positions from `model/jitterbug.py` and says nothing about the medium.
+`analysis/gates.sh studies` runs it.
+
+| module | what it gates and measures |
+|---|---|
+| `shell.py` | Gates the instruments: the real harmonics; the pole, plate and dipole expansions; continuum shells of rods and of plates leaving exactly the truncation tail (tight enough to catch a wrong coefficient at any l ≤ L); the jitterbug path (sampled 0–58°) as a 3-design everywhere and a 4-design (indeed 5-) only at the icosahedron, a = 22.2387560930°, where the l ≤ 2 system reaches condition 2L+1 = 5; Whitlock's equal-pole interior wells (\|H\| ~ r⁵ icosahedron, r³ cuboctahedron). Measures, at d/R = 1.5 only, target axis through a vertex, 1 % independent relative noise per source: every set matching the same multipoles leaves the same tail, so accuracy is set by L and the vertex set decides which L is reachable — (L+1)² ≤ N is necessary, not sufficient (geodesic 642 loses rank at L = 24, Fibonacci 642 does not); twelve vertices stop at L = 2 (64 % error at 2d); ~1 % at 2d needs L ≈ 11 (geodesic 162 is the smallest set tested that reaches it). 2L+1 is the condition floor for any set: every 4-design reaches it, and on the jitterbug path only the icosahedron does. Under the noise model the 1 % replica is out of reach (rods 390 %, plates 20 % at geodesic 162, L = 11). Radial plates match rods' accuracy and their advantage grows with L — total error under noise 1.1× better at L = 2, 1.6× at L = 6, 16–37× at L = 11–20 — consistent with the response weights, rod R^l/(2l+1) against plate l R^(l−1)/(2l+1) → 1/2, which make rod strengths ~L times larger. Strength columns are normalised to m, not to magnet volume or cost |
+
 ## history/
 
 `derivation-record.md` — the 704-line record that used to be this directory's
