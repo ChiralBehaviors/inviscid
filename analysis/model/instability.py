@@ -109,15 +109,18 @@ marked as such.
 """
 from __future__ import annotations
 
+import json
+import pathlib
+import re
 import sys
 import time
 
 import numpy as np
 
-from analysis.model.envelope import (DT, MU, STEP, coef_p, dent_fields, omega,
-                                     q_ring_closed, sech_envelope, vgroup)
+from analysis.model.envelope import (DT, MU, SOL_W, STEP, coef_p, coef_q_dent, dent_fields,
+                                     omega, q_ring_closed, sech_envelope, soliton_aw, vgroup)
 from analysis.model.longwave import DTM, DXM, dent_of, k_gap
-from analysis.model.soliton import accel, packet
+from analysis.model.soliton import accel, packet, rk4
 
 
 def g_c(q0):
@@ -466,7 +469,146 @@ def gate():
     return checks, out
 
 
+# --------------------------------------------------------------------------
+# page export (docs/longwave.html, rung 4b)
+# --------------------------------------------------------------------------
+
+PAGE_DATA, PAGE = "analysis/.pages/data/longwave.json", "docs/longwave.html"
+
+
+def _bands(g, eps, q0):
+    """The chain's long-wave fields, demodulated as the rung-4b probes did:
+    the mean fold delta and the slow strain are the |k| < q/2 low-pass; |A|
+    is the fold's carrier band |k - q| < q/2 (one-sided, doubled), since the
+    full analytic-signal envelope takes in the mean fold once it grows; eps(q)
+    is the same band of the strain, the chain's measure of the model's
+    2 sin(q/2)|U|. The packet's peak is the argmax of this |A|: it gives
+    T2's chain series for row I6 at every sampled time."""
+    k = 2 * np.pi * np.fft.fftfreq(len(g))
+    lp, band = np.abs(k) < q0 / 2, np.abs(k - q0) < q0 / 2
+    F, E = np.fft.fft(g), np.fft.fft(eps)
+    return (2 * np.abs(np.fft.ifft(np.where(band, F, 0))), np.fft.ifft(F * lp).real,
+            np.fft.ifft(E * lp).real, 2 * np.abs(np.fft.ifft(np.where(band, E, 0))))
+
+
+def _chain_packet(q0, adeg, T, every, kick_deg=0.0, N=800, w=16.0):
+    """The chain's packet as instability.py's rows compare against it: packet()
+    plus the slow dent from the UNKICKED envelope (warm in the dent, cold in
+    every harmonic), then the fold kick added. Frames of (t, |A|, delta, eps
+    slow, eps(q)) at cell resolution, every `every`."""
+    a = np.radians(adeg)
+    g0, gd0 = packet(N, 100.0, w, adeg, q0=q0)
+    u0, ud0 = dent_fields(g0, a, True, q0)
+    if kick_deg:
+        g0 = g0 + np.radians(kick_deg) / np.cosh((np.arange(N) - 100.0) / 10.0) ** 2
+    rec, _ = rk4(u0, g0, ud0, gd0, DT, int(round(T / DT)), sample=int(round(every / DT)))
+    return [(t, *_bands(g, np.roll(u, -1) - u, q0)) for t, u, g, _e in rec]
+
+
+def _model_packet(q0, adeg, T, every, kick_deg=0.0, N=800, w=16.0):
+    """The five-field model launched the same way (C cold, U cold, the dent
+    warm): frames of (t, |A|, delta, eps, 2 s |U|) on the model grid."""
+    a = np.radians(adeg)
+    n = N // 2
+    X = np.arange(n) * DXM
+    A0 = sech_envelope(n, N, 100.0, w, a)
+    e, ed = dent_of(np.abs(A0), a, True, q0)
+    d0 = np.radians(kick_deg) / np.cosh((X - 100.0) / 10.0) ** 2 if kick_deg else None
+    stm = int(round(T / DTM))
+    s2 = 2 * np.sin(q0 / 2.0)
+    return [(t, np.abs(A), dl, eps, s2 * np.abs(U))
+            for t, A, eps, _C, dl, U in run(A0, N, q0, DTM, stm, int(round(every / DTM)), e, ed, d0=d0)]
+
+
+def _r(x, nd):
+    return np.round(np.asarray(x, float), nd).tolist()
+
+
+def export(path=PAGE_DATA, page=PAGE):
+    """The page's data. Three scenes, chain and model each from the code the
+    gate runs: (1) the kicked pi/4 a 3 packet of row I6 as carpets of |A|,
+    delta, the slow strain and the strain at q, cropped to the first 400
+    cells; (2) the mean fold's growth, unkicked, at pi/4 against pi/2; (3) the
+    pi/2 collision of longwave.py row L1 at both relative phases."""
+    from analysis.model import longwave as lw
+    q4, q2 = np.pi / 4, np.pi / 2
+    data = {"q": q4, "dx_chain": 2.0, "dx_model": DXM, "crop_cells": 400}
+
+    # (1) the kicked packet
+    every, T = 5.0, 300.0
+    ch = _chain_packet(q4, 3.0, T, every, kick_deg=0.3)
+    md = _model_packet(q4, 3.0, T, every, kick_deg=0.3)
+    nc, nm = 400, 400 // int(DXM)
+    scene = {"times": [round(float(f[0]), 2) for f in ch]}
+    for who, frames, sl in (("chain", ch, slice(0, nc, 2)), ("model", md, slice(0, nm))):
+        scene[who] = {"A": [_r(np.degrees(f[1][sl]), 3) for f in frames],
+                      "d": [_r(np.degrees(f[2][sl]), 4) for f in frames],
+                      "e": [_r(1e3 * f[3][sl], 3) for f in frames],
+                      "u": [_r(1e3 * f[4][sl], 3) for f in frames],
+                      "peak": [_r(np.degrees(f[2][int(np.argmax(f[1]))]), 4) for f in frames]}
+    data["kicked"] = scene
+
+    # (2) growth and the null
+    grow = {}
+    for name, qq, TT in (("pi4", q4, 400.0), ("pi2", q2, 600.0)):
+        c = _chain_packet(qq, 3.0, TT, 10.0)
+        m = _model_packet(qq, 3.0, TT, 10.0)
+        grow[name] = {"times": [round(float(f[0]), 1) for f in c],
+                      "chain": _r([np.degrees(np.abs(f[2]).max()) for f in c], 5),
+                      "model": _r([np.degrees(np.abs(f[2]).max()) for f in m], 5)}
+    data["growth"] = grow
+
+    # (3) the pi/2 collision, model, at both phases (longwave.collision's scene)
+    L, Tc = 720, 900.0
+    n = int(L / DXM)
+    afam = np.degrees(soliton_aw(coef_p(q2), -(q_ring_closed(q2) + coef_q_dent(q2)))) / SOL_W
+    a = np.radians(afam)
+    steps, smp = int(round(Tc / DTM)), int(round(15.0 / DTM))
+    coll = {"afam_deg": float(afam), "L": L, "chain_after": {"pi4": 0.74, "3pi4": 1.24}}
+    for key, phi in (("pi4", np.pi / 4), ("3pi4", 3 * np.pi / 4)):
+        A0 = sech_envelope(n, L, 110.0, SOL_W, a) * np.exp(1j * phi)
+        B0 = sech_envelope(n, L, 310.0, SOL_W, a)
+        ea, eda = dent_of(np.abs(A0), a, True, q2)
+        eb, edb = dent_of(np.abs(B0), a, False, q2)
+        both = lw.run(A0, L, q2, DTM, steps, smp, ea + eb, eda + edb, B0, meanfold=False)
+        free = lw.run(A0, L, q2, DTM, steps, smp, ea, eda, meanfold=False)
+        coll[key] = {"times": [round(float(f[0]), 1) for f in both],
+                     "A": [_r(np.degrees(np.abs(f[1])), 3) for f in both],
+                     "B": [_r(np.degrees(np.abs(f[3])), 3) for f in both],
+                     "ratio": _r([lw._efrac(np.abs(f[1])) / lw._efrac(np.abs(g[1])) for f, g in zip(both, free)], 4)}
+    data["collision"] = coll
+
+    p = pathlib.Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False))
+    inline(path, page)
+    return p, data
+
+
+def inline(path=PAGE_DATA, page=PAGE):
+    """Embed the exported JSON in the page's data block (the page is one
+    self-contained file)."""
+    pg = pathlib.Path(page)
+    if not pg.exists():
+        return False
+    txt = pathlib.Path(path).read_text()
+    html = pg.read_text()
+    new, hits = re.subn(r'(<script type="application/json" id="lwdata">).*?(</script>)',
+                        lambda m: m.group(1) + txt + m.group(2), html, count=1, flags=re.S)
+    if not hits:
+        return False
+    pg.write_text(new)
+    return True
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "export":
+        p, d = export(*sys.argv[2:4])
+        print(f"exported rung-4b page data -> {p} ({len(d['kicked']['times'])} frames)")
+        return 0
+    if len(sys.argv) > 1 and sys.argv[1] == "inline":
+        print("inlined" if inline(*sys.argv[2:4]) else "no page to inline into")
+        return 0
     checks, out = gate()
     fails = 0
     for name, ok, detail in checks:
