@@ -42,7 +42,7 @@ neighbour). One fold angle per cell.
 | `soliton.py` | the plane-symmetric medium as an exact two-field lattice (strain, fold): both branches ω = sin(q/2), the strain exactly harmonic, the fold's on-site quartic; the envelope soliton and its collision | — |
 | `envelope.py` | rung 4: the envelope equation with every coefficient the chain's own (P, Q_ring, Q_dent, Q_x); where it stops toward long carriers | — |
 | `longwave.py` | rung 4b, three fields: envelope + strain field + the gapped mean fold; the umklapp exchange, the cold launch, the dent's schedule, the gap K_d(q), the π/4 instability at a 6 | — |
-| `instability.py` | rung 4b, five fields: + the second-harmonic envelope C (the plane wave's four-wave decay) and the strain envelope U at the carrier (the packet's strain-mediated growth, resonant because the two branches are degenerate), + the on-site quartic; the rates at a 1.5–6 and π/3, the π/2 null, live strain's damping, buckling | — |
+| `instability.py` | rung 4b, five fields: + the second-harmonic envelope C (the plane wave's four-wave decay) and the strain envelope U at the carrier (the packet's strain-mediated growth, resonant because the two branches are degenerate), + the on-site quartic; the rates at a 1.5–6 and π/3, the π/2 null, live strain's damping, buckling; `export` writes the rung-4b page, `docs/longwave.html` | — |
 
 ### model/double_covering/
 
