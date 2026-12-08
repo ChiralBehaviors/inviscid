@@ -1,8 +1,9 @@
 #!/bin/zsh
 # Run every gated analysis module by its module name and count PASS/FAIL rows.
 #
-#   analysis/gates.sh                 every module, live first, then retired
+#   analysis/gates.sh                 every module: live, retired, then studies
 #   analysis/gates.sh live            the model of record only
+#   analysis/gates.sh studies         side studies that are not the medium
 #   analysis/gates.sh model.dispersion retired.hard_wall.transport   named modules
 #
 # Each module is a self-gating script: its exit code is the verdict. Output
@@ -38,10 +39,14 @@ RETIRED=(
   retired.strut_springs.inertial_array retired.strut_springs.flexible_lattice retired.strut_springs.band_touching
   retired.strut_springs.calibration retired.strut_springs.honeycomb_waves
 )
+STUDIES=(
+  replicator.shell
+)
 
 case "$1" in
-  "")     mods=("${LIVE[@]}" "${RETIRED[@]}") ;;
-  live)   mods=("${LIVE[@]}") ;;
+  "")      mods=("${LIVE[@]}" "${RETIRED[@]}" "${STUDIES[@]}") ;;
+  live)    mods=("${LIVE[@]}") ;;
+  studies) mods=("${STUDIES[@]}") ;;
   *)      mods=("$@") ;;
 esac
 
