@@ -396,6 +396,11 @@ def export(num):
             raise SystemExit("bateman gates fail: page not written")
         _, bn = bateman.measure()
     d["bat"] = dict(null=bn["nu_te"], peak=bn["hopf_peak"], back=bn["hopf_back"], nu3=bn["nu_3cm"][0])
+    from analysis.localized import collide
+    cc, cn, _ = collide.run()
+    if not cc or not all(ok for _, ok, _, _ in cc):
+        raise SystemExit("collide gates fail: page not written")
+    d["col"] = dict(opp=cn["peak_opp"], tot=cn["total_opp"], drift=max(cn["drift_opp"][0], cn["drift_eq"][0]))
     PAGE_DATA.parent.mkdir(parents=True, exist_ok=True)
     blob = json.dumps(d, separators=(",", ":"), allow_nan=False)
     PAGE_DATA.write_text(blob)

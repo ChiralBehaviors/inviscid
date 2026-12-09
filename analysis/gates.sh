@@ -40,7 +40,7 @@ RETIRED=(
   retired.strut_springs.calibration retired.strut_springs.honeycomb_waves
 )
 STUDIES=(
-  replicator.shell mobius.resistor localized.mps localized.bateman
+  replicator.shell mobius.resistor localized.mps localized.bateman localized.collide
 )
 
 case "$1" in
