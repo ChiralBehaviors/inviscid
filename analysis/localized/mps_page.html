@@ -125,6 +125,21 @@ a{color:var(--emd)}a:focus-visible,summary:focus-visible{outline:3px solid var(-
 <p class="cap">The field Re f in a plane through the axis (axis horizontal), from the same sum with one p and the cones added heaviest first. With one cone the field is a Bessel beam whose stripes run along the whole axis; as cones are added they cancel everywhere but near z = ct, and a localized pulse travels across; the faint stripes that remain come from using a finite set of cones. Its centre changes sign as it goes: that is the carrier e<sup>ipσ</sup>, the same slow oscillation as the field in the range chart. One p only, so this pulse has no range limit and does not fade. The picture is stretched to fit, so angles on screen are not to scale. Scaled so the tilts can be seen: z₀ = 1, w₀ = 6, tilts near 0.3 rad. At Fig. 5 the tilts are 3,000 times smaller and the pattern is 19,000 times wider than it is long.</p>
 </div></section>
 
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>Same scalar, knotted: the Hopfion</h2>
+<p>Kedia, Bialynicki-Birula, Peralta-Salas and Irvine (<a href="https://arxiv.org/abs/1302.0342">PRL 111, 150404, 2013</a>) tie electric and magnetic field lines into rings and torus knots whose topology is kept as the light moves. They use Bateman's construction: two complex functions α, β and E + iB = ∇α × ∇β. For the Hopfion, α and β share the denominator d = r² − (t − i)², and 1/d solves the wave equation. Its complex conjugate is exactly Ziolkowski's eq. 3.4 at α = β = 1, b = 0, a = z₀, his splash pulse, in units z₀ = 1; 1/d is the same pulse run backward in time. The Hopfion's field is the Hertz field of 1/d with a circularly polarized transverse potential, Π ∝ (x̂ − iŷ)/d. Ziolkowski's TE field takes 1/d̄ with Π along z.</p>
+<p>For pairs that satisfy Bateman's conditions, as this one does, ∇α × ∇β makes E and B perpendicular and equal in size at every point: a null field. By Robinson's theorem its energy then rides a family of straight light rays, and that ray flow carries the field lines along and preserves their topology. With Π along z the same kind of scalar gives TE fields: E and B perpendicular, but nothing makes them equal in size.</p>
+<p id="batp"></p>
+<p>The Hopfion has no centre that re-forms. Its energy, π²/4 in these units, leaves the origin as a shell expanding at c, about <span id="batbk"></span> of it behind the centre (z &lt; 0) at t = 10. The brightest point sits on the −z axis and falls toward 1/(4t² + 1) of its starting density: <span id="batpk"></span> at t = 10, in units of its own size. The MPS gets its range from large β, at the energy cost shown above.</p>
+</div>
+<div>
+<h2 style="font-size:24px">How null is the field?</h2>
+<div class="rows" id="battab"></div>
+<p class="cap">Energy-weighted rms of ν = |E·E − B·B| / (|E|² + |B|²) for the complex field at t = 0. ν is unchanged if the field is multiplied by a phase, and is zero where the complex E + iB is null; a real field's own nullness is a stronger condition. A field that is all electric in its real part and all magnetic in its imaginary part has ν = 1 even when the two energies balance.</p>
+</div>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
 <details><summary>Method, parameters and checks</summary>
 <p><b>Field.</b> Eq. 3.4: <code>f = exp(−b s/β) / [(z₀ + i(z−ct)) (s/β + a)^α]</code>, with <code>s = ρ²/(z₀ + i(z−ct)) − i(z+ct)</code>. Parameters are as printed in Fig. 5: z₀ = 1.667×10⁻³ cm, a = 1 cm, α = 1, b = 10¹⁰ cm⁻¹, β = 6×10¹⁵. They give w₀ = √(βz₀/b) = 31.6 cm, range βa/2 = 3×10¹⁵ cm and oscillation length πβ/b = 18.8 km. The paper's text gives β/2b as 1.0×10⁵ cm, which looks like a misprint; these parameters give 3×10⁵ cm. The on-axis curves are eq. 3.5 and its envelope 1/√(1 + (2z/βa)²). The Gaussian envelopes are 1/√(1 + (z/z_R)²) with z_R = πw₀²/λ.</p>
@@ -190,6 +205,11 @@ document.getElementById('ledger').innerHTML=rows.map(([l,v])=>{const w=Math.max(
 
 /* plane-wave tilt chart */
 {const T=D.tilt,sv=document.getElementById('tilt'),uz=D.z0/D.w0*1e6;
+{const B=D.bat,fm=x=>x===0?'0':x<1e-3?sci(x):x.toFixed(2);
+document.getElementById('batp').textContent=`At t = 0 the splash pulse's TE field is not null at any point: ν = ${fm(B.null[0])}, its real part purely electric and its imaginary part purely magnetic. A scaled MPS (b = 2, β = 5) is partly null, ν = ${fm(B.null[1])}. At Fig. 5 the TE field is null to about ${sci(+B.null[2].toPrecision(1))}, energy-weighted. That figure comes from the innermost 10⁻⁷ or so of the energy, near the core: on the band line it is ${sci(B.nu3)} at ρ = 3 cm, and for ρ ≫ w₀ it falls as 2(z₀/ρ)², far smaller where the energy actually is. This fits the flux section above, where the energy on the band moves at c: for a real field, moving at c and being null are one condition, and when both parts of the complex field move at c along one direction, ν = 0. The Hopfion is null everywhere.`;
+document.getElementById('batpk').textContent=sci(B.peak[1]);
+document.getElementById('batbk').textContent=Math.round(B.back[1]*100)+'%';
+document.getElementById('battab').innerHTML=[['Hopfion (Bateman)',0],['Splash pulse, TE (b = 0, β = 1)',B.null[0]],['Scaled MPS, TE (b = 2, β = 5)',B.null[1]],['Fig. 5 MPS, TE',B.null[2]]].map(([l,v])=>`<div class="row"><span>${l}</span><span>${fm(v)}</span></div>`).join('');}
 {const B=D.tilt.backs,e=x=>x>0.5?'almost all':sci(x);document.getElementById('backp').textContent=`The backward-moving cones, tilted more than 90°, carry ${sci(D.tilt.back)} of the energy here. That share is of order (z₀/w₀)⁶ = (bz₀/β)³, so one-way travel needs bz₀/β ≪ 1, not just β ≫ 1. With the same b, z₀ and a, it is ${e(B[1])} at β = 10⁸ and ${e(B[0])} at β = 10⁶.`;}
 document.getElementById('tiltcap').textContent=`Bars: computed share of energy per decade of tilt. Dashed: the Gamma(3) closed form. Median ${(T.q[2]*uz).toFixed(0)} µrad; half the energy lies between ${(T.q[1]*uz).toFixed(0)} and ${(T.q[3]*uz).toFixed(0)} µrad. Root-mean-square ${(T.rms*uz).toFixed(0)} µrad = 2z₀/w₀, the flux angle.`;
 function drawTilt(){const W=sv.clientWidth,H=sv.clientHeight,L=44,R=12,Tp=14,B=40;const lo=T.bins[0],hi=T.bins[T.bins.length-1];

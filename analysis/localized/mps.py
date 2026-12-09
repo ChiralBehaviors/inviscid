@@ -390,6 +390,12 @@ def export(num):
              tilt=dict(q=[round(x, 4) for x in num["tilt_q"]], rms=round(num["tilt_rms"], 5), below2=round(num["below2"], 4),
                        back=num["back"], backs=num["backs"], bins=[round(x, 4) for x in num["tilt_bins"]], h=[round(x, 5) for x in num["tilt_hist"]]),
              emap=dict(lt=lt.tolist(), lr=lr.tolist(), L=L.tolist()))
+    from analysis.localized import bateman
+    with np.errstate(all="ignore"):
+        if bateman.main() != 0:
+            raise SystemExit("bateman gates fail: page not written")
+        _, bn = bateman.measure()
+    d["bat"] = dict(null=bn["nu_te"], peak=bn["hopf_peak"], back=bn["hopf_back"], nu3=bn["nu_3cm"][0])
     PAGE_DATA.parent.mkdir(parents=True, exist_ok=True)
     blob = json.dumps(d, separators=(",", ":"), allow_nan=False)
     PAGE_DATA.write_text(blob)
