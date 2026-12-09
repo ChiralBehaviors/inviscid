@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pulse That Re-forms</title>
+<meta name="claude:search" content="An explainer on Ziolkowski's 1989 modified-power-spectrum pulse, an exact solution of the wave equation that re-forms its centre over enormous distances. Two charts compare its on-axis field with ordinary Gaussian beams and map, on log axes, where the pulse's electromagnetic energy sits. Also covers how arrays were proposed to launch it and its link to Whittaker's 1903 plane-wave superposition. A physics range chart and energy map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a physics explainer; the finding as title, numbers first, caveats stated plainly
+   IDEA: a range card from a test range, the kind that lists how far a round carries
+   PICTURE: the range chart up top; below it, the energy map of the t = 0 field on log axes
+   COLOUR and TYPE: pharmacy-label card: white, emerald and pale pink blocks, black; Schibsted Grotesk
+   LAYOUT: page cut into rectangles: title block, emerald chart block, pink ledger block, then text */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#111,#e8f3ee);--mut:light-dark(#4b5751,#9fb5ab);--em:#00a86b;--emd:light-dark(#00774c,#3fd69c);--pk:light-dark(#ffd6e0,#3a1d26);--pkd:light-dark(#b3204d,#ff8fae);--rule:light-dark(#d7ddd9,#1f3a2e);--panel:light-dark(#eef8f3,#0a2419)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:800;margin:0 0 12px;text-wrap:balance}
+p{max-width:70ch;margin:0 0 14px}.mut{color:var(--mut)}small,.cap{font-size:13.5px;color:var(--mut)}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:end}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.keys div{background:var(--bg);padding:14px 16px}.keys b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:800}
+.keys b.e{color:var(--emd)}.keys b.p{color:var(--pkd)}
+.green{background:var(--panel);border-block:6px solid var(--em)}.pink{background:var(--pk)}
+.fig{position:relative;min-height:380px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:10px 0 0;font-size:14px}.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:7px}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.row .bar{grid-column:1/-1;height:10px;background:light-dark(#fff,#1b0d12);border:1px solid var(--pkd)}.row .bar i{display:block;height:100%;background:var(--pkd)}
+.row span:last-child{font-weight:600;white-space:nowrap;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600;color:var(--mut)}td.n{text-align:right;white-space:nowrap}
+code{font-size:14px;overflow-wrap:anywhere}details{border-top:1px solid var(--rule);padding-top:12px;max-width:80ch}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+a{color:var(--emd)}a:focus-visible,summary:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.fig{min-height:320px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="band"><div class="wrap top">
+<div>
+<h1>A pulse that keeps re-forming for 3×10¹⁰ km, with almost none of its energy in the part that does</h1>
+<p>Ziolkowski's modified-power-spectrum (MPS) pulse, <i>Phys. Rev. A</i> 39, 2005 (1989), is an exact, finite-energy solution of Maxwell's equations. Its bright core is about ±17 µm long with a 32 cm radius. At the core's centre the potential f holds steady for the first few km. It then oscillates with an 18.8 km period, returning to its envelope each cycle, and the envelope stays above 71% out to 3×10¹⁰ km. For comparison, a Gaussian beam at 15 THz (the paper's estimate of the pulse's highest-frequency content) falls to 71% after 16 km with a 32 cm waist (the paper's comparison), or after 157 km with a 1 m waist, the aperture-sized comparison the review literature argues for.</p>
+<p class="mut">The catch is where the energy is. At t = 0, the region ±z₀ long and w₀ in radius holds 5.8×10⁻¹¹ of the pulse's electromagnetic energy. Half of it lies more than 2.8 million km off axis.</p>
+</div>
+<div class="keys">
+<div><b class="e">3×10¹⁰ km</b><small>envelope at the centre still above 71% (βa/2)</small></div>
+<div><b>16 / 157 km</b><small>Gaussian at 15 THz down to 71%: 32 cm spot / 1 m aperture</small></div>
+<div><b class="p">5.8×10⁻¹¹</b><small>share of the energy within ±z₀ and ρ &lt; w₀</small></div>
+<div><b class="p">2.8 million km</b><small>radius containing half the energy at t = 0</small></div>
+</div>
+</div></section>
+
+<section class="band green"><div class="wrap">
+<h2>The field at the pulse centre, by distance travelled</h2>
+<div class="fig" id="rangefig"><svg id="range" role="img" aria-label="Chart of the on-axis field at the pulse centre against distance on a log axis, with its envelope and two Gaussian-beam envelopes"></svg></div>
+<div class="legend"><span><i style="background:var(--emd);opacity:.45;height:10px"></i>MPS potential f at the centre, real part, eq. 3.5 (oscillates every 18.8 km)</span><span><i style="background:var(--emd)"></i>its envelope</span><span><i style="background:var(--ink)"></i>Gaussian envelope, 32 cm waist, 15 THz</span><span><i style="background:none;border-top:2px dashed var(--mut)"></i>Gaussian envelope, 1 m waist, 15 THz</span><span><i style="background:var(--pkd);width:10px;height:10px;border-radius:50%"></i>array launches simulated in the paper</span></div>
+<p class="cap" id="rangeread" aria-live="polite">Move across the chart to read values. Past about 500 km the oscillation is finer than a pixel and draws as a band. The chart shows the Hertz potential f; the transverse fields E_θ and H_ρ vanish on axis.</p>
+<p class="mut" style="margin-top:10px">These curves are normalised to each field's own starting amplitude. Normalised instead to equal total energy, a 32 cm Gaussian pulse starts about 1.3×10⁵ times stronger at the centre, since the MPS core carries so little of its energy. On that footing the MPS envelope only overtakes it beyond roughly 2 million km at 15 THz, or 4,000 km against a 30 GHz beam. These are order-of-magnitude estimates from the core share, not a full calculation.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Where the energy is at t = 0</h2>
+<p>This map shows the electromagnetic energy at the instant the pulse centre passes z = 0. It is drawn on log axes: distance ahead of or behind the centre, |z − ct|, across, and distance off axis, ρ, up. The core region is the small box at lower left. The energy lies far out, in a slanted band whose slope is about w₀/z₀ ≈ 1.9×10⁴. This follows from the Gaussian factor in eq. 3.4. The half-energy radius, 2.8 million km, divided by that slope is 148 km, close to the 131 km half-energy distance along.</p>
+<p>On that band the Poynting vector at t = 0 points inward at 2z₀/w₀ ≈ 1.05×10⁻⁴ rad ahead of the centre, and outward at the same angle behind it (the scalar flux −Re(f̄ₜ∇f) gives the same angle). Whether that inflow is what keeps re-forming the centre would need a time-evolved calculation. This page shows only the t = 0 snapshot.</p>
+<div class="fig" style="min-height:420px"><canvas id="emap" role="img" aria-label="Log-log heat map of the electromagnetic energy density at t = 0, distance from the pulse centre against distance off axis"></canvas></div>
+<p class="cap">Each cell is 0.2 decade by 0.2 decade. Darker green means a larger share of the total energy, on a log scale spanning seven decades (10⁻⁸ to 10⁻¹ per cell). The energy comes from the TE fields of eq. 3.1c at the Fig. 5 parameters.</p>
+</div>
+<div class="pink band" style="padding:clamp(18px,2.5vw,28px)">
+<h2 style="font-size:24px">Energy ledger at t = 0</h2>
+<div class="rows" id="ledger"></div>
+<p class="cap" style="margin-top:14px">Bars use a log scale from 10⁻¹² to 1. "Along" means ahead of or behind the centre; "across" means off axis. Ziolkowski writes the total energy as if contained in a cylinder of radius w₀ and length βa/2 (after eq. 3.7). That is an accounting identity for the total; the computed layout shows the energy is not actually there.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>How it was to be launched</h2>
+<p>Ziolkowski simulated launching the pulse from a flat array of point sources, each driven with its own broadband time history (Huygens reconstruction, §IV). His Fig. 20 shows the array radius growing tenfold for each tenfold increase in distance. That linear growth is faster than a Gaussian aperture, which grows with the square root of distance, w = √(λz/π); that comparison is ours. The plain arrays "only seemed to flirt with the Rayleigh length and not definitively surpass it". The folded array went further, by mapping source positions from far out onto elements near the axis, which needed much larger drive amplitudes.</p>
+<table class="stack"><thead><tr><th>Array</th><th>Result reported</th><th>Distance</th></tr></thead><tbody>
+<tr><td>0.5 m radius, 101 sections</td><td>closely reproduced on axis, apart from late-time noise (Fig. 18)</td><td class="n">1 km</td></tr>
+<tr><td>5 m radius</td><td>reproduced, with late-time ringing (Fig. 19)</td><td class="n">10 km</td></tr>
+<tr><td>trend (Fig. 20)</td><td>10× the radius for 10× the distance</td><td class="n">1–10⁴ km</td></tr>
+<tr><td>1 m radius, folded, 20,000 sections</td><td>reconstructed/exact ≈ 1 out to about 10⁴ km, overshooting by 45% near 10⁵ km before collapsing (Fig. 29); snapshot compared at 942 km (Fig. 30)</td><td class="n">~10⁴ km</td></tr>
+<tr><td>acoustic version (ADEPT), water</td><td>summarised as confirming "this form of localized wave transmission" (PRL 62, 147, 1989)</td><td class="n">lab scale</td></tr>
+</tbody></table>
+<p style="margin-top:14px">Ziolkowski's "surpassed the classical diffraction limit at least a thousandfold" measures the folded array against a Gaussian with the core's 32 cm waist. Reivelt and Saari (§VI F) argue that the fair comparison uses the source aperture, because most of the energy is outside the central spot. Against a 1 m waist at 15 THz (z_R ≈ 157 km), 10⁴ km is about 60 times further; against the array's full 2 m diameter (z_R ≈ 628 km), about 16 times. The paper's critical radii for 1 km are the same numbers as a Gaussian waist: 8 cm at 15 THz and 1.8 m at 30 GHz, against the 0.5 m array.</p>
+<p class="mut">Ziolkowski states the limits himself. "It may very well be that the MPS pulse reconstruction is simply pushing out the near field of this aperture to larger distances." He also writes that the pulse "may require a finite-volume source of some sort". No electromagnetic launch was built in this paper.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>The Whittaker connection</h2>
+<p>Whittaker (1903) showed that sufficiently regular solutions of the wave equation are superpositions of plane waves. Reivelt and Saari describe localized-wave spectra like the MPS as Whittaker-type plane-wave expansions. Ziolkowski himself does not cite Whittaker. His eqs. 3.8–3.11 write the MPS pulse as forward- and backward-moving Bessel beams. The backward part is small only because β is large (eqs. 3.14–3.15): for the splash pulse, with β = 1, the two parts are about equal.</p>
+<p>Separately, eq. 4.9 finds numerically (at most 10⁻²⁰ in the cases considered) that the array reconstruction uses only the retarded, causal part of the Huygens integral. Whittaker 1904 builds fields from two scalar potentials. Ziolkowski uses a single Hertz potential along z (eq. 3.1), a special case that gives TE or TM fields. In the TE case H_z is small but not zero. All of it is ordinary electromagnetism.</p>
+</div>
+<div>
+<h2>What this means for shaping fields at a distance</h2>
+<p>Localization is real and exact. A narrow field can re-form on axis very far from its source. The core is weak, though, compared with what the same energy could do in an ordinary beam, and the pulse's energy is spread across a region millions of km wide. Launching it calls for a large, finely timed source, the same kind of trade-off that keeps Bessel beams and X-waves narrow. The design freedom lies in how source size, bandwidth and timing are traded against range, not in a way around that trade.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<details><summary>Method, parameters and checks</summary>
+<p><b>Field.</b> Eq. 3.4: <code>f = exp(−b s/β) / [(z₀ + i(z−ct)) (s/β + a)^α]</code>, with <code>s = ρ²/(z₀ + i(z−ct)) − i(z+ct)</code>. Parameters are as printed in Fig. 5: z₀ = 1.667×10⁻³ cm, a = 1 cm, α = 1, b = 10¹⁰ cm⁻¹, β = 6×10¹⁵. They give w₀ = √(βz₀/b) = 31.6 cm, range βa/2 = 3×10¹⁵ cm and oscillation length πβ/b = 18.8 km. The paper's text gives β/2b as 1.0×10⁵ cm, which looks like a misprint; these parameters give 3×10⁵ cm. The on-axis curves are eq. 3.5 and its envelope 1/√(1 + (2z/βa)²). The Gaussian envelopes are 1/√(1 + (z/z_R)²) with z_R = πw₀²/λ.</p>
+<p><b>Energy.</b> Fields are the TE set of eq. 3.1c built from a Hertz potential (E_θ, H_ρ, H_z), using exact analytic derivatives checked against finite differences. The total energy at the Fig. 5 parameters matches the paper's closed form, eq. 3.2, to a ratio of 1.0002, and to within 3×10⁻⁴ at four other parameter sets (b from 10⁴ to 10¹⁰ cm⁻¹).</p>
+<p><b>Checks.</b> The wave-equation residual of eq. 3.4 is 2×10⁻¹⁰ to 2×10⁻⁹ of the individual terms, at random points and order-one parameters. The 50, 90 and 99% points move by under 0.1% when every grid is refined. All of it is in <code>analysis/localized/mps.py</code> in the inviscid repository, whose gates must pass before it writes this page's data.</p>
+<p><b>Sources.</b> R. W. Ziolkowski, <a href="https://doi.org/10.1103/PhysRevA.39.2005">Phys. Rev. A 39, 2005 (1989)</a> and <a href="https://doi.org/10.1063/1.526579">J. Math. Phys. 26, 861 (1985)</a>. E. T. Whittaker, <a href="https://doi.org/10.1007/BF01444290">Math. Ann. 57, 333 (1903)</a> and <a href="https://doi.org/10.1112/plms/s2-1.1.367">Proc. LMS (2) 1, 367 (1904)</a>. K. Reivelt and P. Saari, review, <a href="https://arxiv.org/abs/physics/0309079">arXiv:physics/0309079</a>.</p>
+</details>
+</div></section>
+
+<script type="application/json" id="d">__DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('d').textContent);
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=x=>{const e=Math.floor(Math.log10(x)),m=x/10**e;return(m.toFixed(1)==='1.0'?'':m.toFixed(1)+'×')+'10'+sup(e)};
+const dist=cm=>{const m=cm/100;if(m<1e-3)return(m*1e6).toPrecision(2)+' µm';if(m<1)return(m*100).toPrecision(2)+' cm';if(m<10)return m.toPrecision(2)+' m';if(m<1e3)return Math.round(m)+' m';const km=m/1e3;if(km<1e6)return Math.round(km).toLocaleString('en')+' km';if(km<1.5e8)return(km/1e6).toPrecision(2)+' million km';const au=km/1.496e8;return(au<100?au.toPrecision(2):sci(au))+' AU'};
+/* range chart */
+const beta=6e15,a=1,b=1e10,per=Math.PI*beta/b,zR1=Math.PI*31.6*31.6/2e-3,zR2=Math.PI*1e4/2e-3;
+const env=z=>1/Math.hypot(1,2*z/(beta*a)),re=z=>{const x=2*z/(beta*a),th=2*b*z/beta;return(Math.cos(th)-x*Math.sin(th))/(1+x*x)},gb=(z,r)=>1/Math.hypot(1,z/r);
+const arr=[[1e5,'0.5 m'],[1e6,'5 m'],[1e9,'1 m folded']];
+const s=document.getElementById('range');
+function drawRange(hx){const W=s.clientWidth,H=s.clientHeight,nar=W<520,L=nar?40:56,R=16,T=26,B=nar?40:48;
+ const x0=2,x1=18,X=v=>L+(Math.log10(v)-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1.08-v)/2.16*(H-T-B),Z=px=>10**(x0+(px-L)/(W-L-R)*(x1-x0));
+ const ink=css('--ink'),mut=css('--mut'),em=css('--emd'),pk=css('--pkd'),rule=css('--rule');let g='';
+ for(let e=x0;e<=x1;e+=nar?6:2){const xx=X(10**e);g+=`<line x1="${xx}" x2="${xx}" y1="${T}" y2="${H-B}" stroke="${rule}"/><text x="${xx}" y="${H-B+18}" fill="${mut}" font-size="12" text-anchor="${e===x0?'start':e+(nar?6:2)>x1?'end':'middle'}">${dist(10**e)}</text>`}
+ for(const v of[-1,0,1]){const yy=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${rule}"/><text x="${L-6}" y="${yy+4}" fill="${mut}" font-size="12" text-anchor="end">${v}</text>`}
+ let band='';for(let px=L;px<W-R;px++){const za=Z(px),zb=Z(px+1);let lo,hi;if(zb-za>per/2){hi=env(za);lo=-hi}else{lo=1e9;hi=-1e9;for(let k=0;k<=24;k++){const v=re(za+(zb-za)*k/24);lo=Math.min(lo,v);hi=Math.max(hi,v)}}band+=`M${px+.5},${Y(hi).toFixed(1)}V${Math.max(Y(lo),Y(hi)+.8).toFixed(1)}`}
+ g+=`<path d="${band}" stroke="${em}" stroke-opacity=".45" stroke-width="1.2" fill="none"/>`;
+ const path=fn=>{let d='';for(let i=0;i<=300;i++){const z=10**(x0+(x1-x0)*i/300);d+=(i?'L':'M')+X(z).toFixed(1)+','+Y(fn(z)).toFixed(1)}return d};
+ g+=`<path d="${path(z=>gb(z,zR2))}" fill="none" stroke="${mut}" stroke-width="2" stroke-dasharray="6 5"/><path d="${path(z=>gb(z,zR1))}" fill="none" stroke="${ink}" stroke-width="2.5"/><path d="${path(env)}" fill="none" stroke="${em}" stroke-width="3"/><path d="${path(z=>-env(z))}" fill="none" stroke="${em}" stroke-width="1.5" stroke-opacity=".7"/>`;
+ arr.forEach(([z,l])=>{g+=`<circle cx="${X(z)}" cy="${T-12}" r="5.5" fill="${pk}"/>`;if(!nar)g+=`<text x="${X(z)+9}" y="${T-8}" fill="${pk}" font-size="12">${l}</text>`});
+ g+=`<line x1="${X(beta*a/2)}" x2="${X(beta*a/2)}" y1="${Y(1)}" y2="${Y(-.6)}" stroke="${em}" stroke-dasharray="3 4"/><text x="${X(beta*a/2)-6}" y="${Y(-.6)+14}" fill="${em}" font-size="12" text-anchor="end">βa/2</text>`;
+ g+=`<text x="${L}" y="${H-6}" fill="${mut}" font-size="12">distance travelled</text>`;
+ if(hx!=null&&hx>=L&&hx<=W-R){const z=Z(hx);g+=`<line x1="${hx}" x2="${hx}" y1="${T}" y2="${H-B}" stroke="${ink}" stroke-width="1"/>`;
+  document.getElementById('rangeread').textContent=`At ${dist(z)}: MPS envelope ${env(z).toPrecision(3)}${z<3e7?`, real field ${re(z).toFixed(2)}`:''}; Gaussian 32 cm ${gb(z,zR1).toPrecision(3)}, 1 m ${gb(z,zR2).toPrecision(3)}.`}
+ s.innerHTML=g}
+let hx=null;const ro1=new ResizeObserver(()=>drawRange(hx));ro1.observe(s);
+s.addEventListener('pointermove',e=>{hx=e.clientX-s.getBoundingClientRect().left;drawRange(hx)});
+/* energy map */
+const cv=document.getElementById('emap'),M=D.emap;
+function drawMap(){const W=cv.clientWidth,H=cv.clientHeight,dp=devicePixelRatio||1;cv.width=W*dp;cv.height=H*dp;const c=cv.getContext('2d');c.scale(dp,dp);
+ const nar=W<520,L=nar?48:84,R=10,T=10,B=nar?40:46,nt=M.lt.length,nr=M.lr.length,cw=(W-L-R)/nt,ch=(H-T-B)/nr;
+ const bg=css('--bg'),ink=css('--ink'),mut=css('--mut'),pk=css('--pkd'),dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ c.fillStyle=bg;c.fillRect(0,0,W,H);
+ for(let i=0;i<nt;i++)for(let j=0;j<nr;j++){const v=M.L[i][j];if(v<=-8)continue;const t=(v+8)/7;
+  c.fillStyle=`hsl(156 ${60+t*40}% ${dark?8+t*52:96-t*72}%)`;c.fillRect(L+i*cw,H-B-(j+1)*ch,cw+.6,ch+.6)}
+ const X=lv=>L+(lv-M.lt[0])/(M.lt[nt-1]-M.lt[0])*(W-L-R-cw)+cw/2,Y=lv=>H-B-((lv-M.lr[0])/(M.lr[nr-1]-M.lr[0])*(H-T-B-ch)+ch/2);
+ c.font='12px "Schibsted Grotesk",system-ui';c.fillStyle=mut;c.textAlign='center';
+ const xt=nar?[[-3,'10 µm'],[5,'1 km'],[13,'10⁸ km']]:[[-3,'10 µm'],[2,'1 m'],[5,'1 km'],[9,'10⁴ km'],[13,'10⁸ km'],[17,'10¹² km']];
+ for(const[v,t]of xt)c.fillText(t,X(v),H-B+18);c.fillText('|z − ct|, ahead of or behind the centre',L+(W-L-R)/2,H-6);
+ c.textAlign='end';const yt=nar?[[0,'1 cm'],[8.8,'Earth'],[13.2,'1 AU'],[20,'10¹⁵ km']]:[[0,'1 cm'],[5,'1 km'],[8.8,'Earth radius'],[10.6,'Earth–Moon'],[13.2,'1 AU'],[17,'10¹² km'],[20,'10¹⁵ km']];
+ for(const[v,t]of yt)c.fillText(t,L-6,Y(v)+4);
+ const z0=Math.log10(D.z0),lw=Math.log10(D.w0);c.strokeStyle=pk;c.lineWidth=2;c.strokeRect(L+1,Y(lw),X(z0)-L,H-B-Y(lw)-1);
+ c.fillStyle=pk;c.textAlign='start';c.fillText('core: ±17 µm, 32 cm radius',L+4,Y(lw)-6);
+ const mx=Math.log10(D.median),my=Math.log10(D.rmedian);c.beginPath();c.arc(X(mx),Y(my),7,0,7);c.strokeStyle=ink;c.stroke();c.fillStyle=ink;const rt=X(mx)>W*.6;c.textAlign=rt?'end':'start';c.fillText('medians, along and across',X(mx)+(rt?-12:12),Y(my)-10)}
+const ro2=new ResizeObserver(drawMap);ro2.observe(cv);
+const redraw=()=>{drawMap();drawRange(hx)};matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+/* ledger */
+const rows=[['within ±z₀ and ρ < w₀',D.core1],['within ±10 z₀ and ρ < 10 w₀',D.core10],['within '+dist(D.median)+' along',.5],['within '+dist(D.p90)+' along',.9],['within '+dist(D.rmedian)+' across',.5],['within '+dist(D.rp90)+' across',.9],['within '+dist(D.rp99)+' across',.99]];
+document.getElementById('ledger').innerHTML=rows.map(([l,v])=>{const w=Math.max(0,(Math.log10(v)+12)/12*100);return`<div class="row"><span>${l}</span><span>${v<1e-3?sci(v):Math.round(v*100)+'%'}</span><div class="bar"><i style="width:${w.toFixed(1)}%"></i></div></div>`}).join('');
+}</script>
+</body></html>
