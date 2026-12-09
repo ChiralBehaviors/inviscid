@@ -61,7 +61,7 @@ a{color:var(--emd)}a:focus-visible,summary:focus-visible{outline:3px solid var(-
 <div>
 <h2>Where the energy is at t = 0</h2>
 <p>This map shows the electromagnetic energy at the instant the pulse centre passes z = 0. It is drawn on log axes: distance ahead of or behind the centre, |z − ct|, across, and distance off axis, ρ, up. The core region is the small box at lower left. The energy lies far out, in a slanted band whose slope is about w₀/z₀ ≈ 1.9×10⁴. This follows from the Gaussian factor in eq. 3.4. The half-energy radius, 2.8 million km, divided by that slope is 148 km, close to the 131 km half-energy distance along.</p>
-<p>On that band the Poynting vector at t = 0 points inward at 2z₀/w₀ ≈ 1.05×10⁻⁴ rad ahead of the centre, and outward at the same angle behind it (the scalar flux −Re(f̄ₜ∇f) gives the same angle). Whether that inflow is what keeps re-forming the centre would need a time-evolved calculation. This page shows only the t = 0 snapshot.</p>
+<p>On that band the Poynting vector at t = 0 points inward at 2z₀/w₀ ≈ 1.05×10⁻⁴ rad ahead of the centre, and outward at the same angle behind it (the scalar flux −Re(f̄ₜ∇f) gives the same angle). That angle equals the root-mean-square tilt of the plane waves the pulse is made of, below.</p>
 <div class="fig" style="min-height:420px"><canvas id="emap" role="img" aria-label="Log-log heat map of the electromagnetic energy density at t = 0, distance from the pulse centre against distance off axis"></canvas></div>
 <p class="cap">Each cell is 0.2 decade by 0.2 decade. Darker green means a larger share of the total energy, on a log scale spanning seven decades (10⁻⁸ to 10⁻¹ per cell). The energy comes from the TE fields of eq. 3.1c at the Fig. 5 parameters.</p>
 </div>
@@ -89,7 +89,7 @@ a{color:var(--emd)}a:focus-visible,summary:focus-visible{outline:3px solid var(-
 <section class="band" style="padding-top:0"><div class="wrap two">
 <div>
 <h2>The Whittaker connection</h2>
-<p>Whittaker (1903) showed that sufficiently regular solutions of the wave equation are superpositions of plane waves. Reivelt and Saari describe localized-wave spectra like the MPS as Whittaker-type plane-wave expansions. Ziolkowski himself does not cite Whittaker. His eqs. 3.8–3.11 write the MPS pulse as forward- and backward-moving Bessel beams. The backward part is small only because β is large (eqs. 3.14–3.15): for the splash pulse, with β = 1, the two parts are about equal.</p>
+<p>Whittaker (1903) showed that sufficiently regular solutions of the wave equation are superpositions of plane waves. Reivelt and Saari describe localized-wave spectra like the MPS as Whittaker-type plane-wave expansions. Ziolkowski himself does not cite Whittaker. His eqs. 3.8–3.11 write the MPS pulse as forward- and backward-moving Bessel beams. How small the backward part is depends on the parameters together, not on β alone; the plane-wave section below gives the numbers. Ziolkowski's argument (eqs. 3.8–3.14) compares mirror-image forward and backward pairs, whose amplitude ratio grows as e<sup>|k|βa</sup>; for the splash pulse, with β = 1, the two parts are about equal.</p>
 <p>Separately, eq. 4.9 finds numerically (at most 10⁻²⁰ in the cases considered) that the array reconstruction uses only the retarded, causal part of the Huygens integral. Whittaker 1904 builds fields from two scalar potentials. Ziolkowski uses a single Hertz potential along z (eq. 3.1), a special case that gives TE or TM fields. In the TE case H_z is small but not zero. All of it is ordinary electromagnetism.</p>
 </div>
 <div>
@@ -98,11 +98,38 @@ a{color:var(--emd)}a:focus-visible,summary:focus-visible{outline:3px solid var(-
 </div>
 </div></section>
 
+<section class="band green"><div class="wrap">
+<h2>Taken apart into plane waves</h2>
+<p>Whittaker's 1903 result says any such wave is a sum of plane waves, each moving at c in its own direction. For the MPS pulse the sum can be written out. Expanding 1/(s/β + a) as ∫du e<sup>−u(s/β+a)</sup> and the Gaussian in ρ as a Hankel integral gives</p>
+<p style="font-family:ui-monospace,Menlo,monospace;font-size:14.5px">f = ∫du ∫dκ e<sup>−ua</sup> (κ/2p) J₀(κρ) e<sup>−κ²z₀/4p</sup> e<sup>i(k<sub>z</sub>z + ωt)</sup>,&nbsp; p = (b+u)/β,&nbsp; k<sub>z</sub> = p − κ²/4p,&nbsp; ω = p + κ²/4p.</p>
+<p>(This is the α = 1 case of Fig. 5, with c = 1 in the phase. The u here is a Laplace variable and κ the transverse wavenumber; in Ziolkowski's eqs. 3.8–3.14 our p and κ are his v and χ, his u is our κ²/4p, his k<sub>z</sub> is minus ours (his phase is e<sup>−i(k<sub>z</sub>z−ωt)</sup>), and his κ in eq. 3.10 is a longitudinal wavenumber.) Each term is a Bessel beam: a cone of plane waves, all at one tilt θ to the axis, whose pattern runs along the axis without spreading. Rebuilding f from this sum reproduces eq. 3.4, and summing the energy of the cones reproduces eq. 3.2. On the axis at z = ct, every cone with the same p has the same phase, e<sup>2ipz</sup>, whatever its κ, so those cones add there at every moment: that is why the centre keeps re-forming, and nothing feeds it. Cones of different p drift out of step over about βa/2, which is what sets the range.</p>
+<div class="two" style="margin-top:18px">
+<div>
+<h3 style="margin:0 0 6px">Energy by tilt, Fig. 5 parameters</h3>
+<div class="fig" style="min-height:300px"><svg id="tilt" role="img" aria-label="Share of the pulse energy by the tilt of its plane-wave cones, on a log axis from about 13 to 1,300 microradians"></svg></div>
+<p class="cap" id="tiltcap"></p>
+</div>
+<div>
+<p>The tilts are tiny, about 10⁻⁴ rad, because the waist w₀ is about 19,000 times the core length z₀. Nearly every mode has p ≈ b/β, and the energy-weighted tilt then follows θ = √(8/x)·z₀/w₀ with x Gamma-distributed of order 3; the computed spectrum matches that to 0.14%.</p>
+<p>Its root-mean-square is 2z₀/w₀ (to 10⁻⁸), the angle of the inward and outward flux on the energy band. There the energy moves locally at c, tilted at that angle: inward ahead of the centre, outward behind it. No single cone does this, since one Bessel beam carries no net radial flux; it comes from the cones interfering. These are the flux directions at t = 0.</p>
+<p id="backp"></p>
+<p>The cost follows from the same picture. Each cone, taken alone, is an infinite Bessel beam that never localizes along z. A pulse that re-forms for 3×10¹⁰ km needs cones spread in tilt, and geometrically a cone of tilt θ that reaches the axis at distance L starts at radius about θL. At L = βa/2 and the rms tilt that radius is 3.2 million km; the computed half-energy radius is 0.89 of it.</p>
+</div>
+</div>
+<h3 style="margin:26px 0 6px">The cones crossing, schematic</h3>
+<div class="fig" style="min-height:340px"><canvas id="cones" role="img" aria-label="Animation of the real field in a plane through the axis, summed over a chosen number of Bessel-beam cones, with the pulse travelling left to right"></canvas></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:10px">
+<label>cones summed <input id="nc" type="range" min="1" max="160" value="160" style="vertical-align:middle;width:200px"> <b id="ncv">160</b> of 160</label>
+<button id="play" type="button">Pause</button>
+</div>
+<p class="cap">The field Re f in a plane through the axis (axis horizontal), from the same sum with one p and the cones added heaviest first. With one cone the field is a Bessel beam whose stripes run along the whole axis; as cones are added they cancel everywhere but near z = ct, and a localized pulse travels across; the faint stripes that remain come from using a finite set of cones. Its centre changes sign as it goes: that is the carrier e<sup>ipσ</sup>, the same slow oscillation as the field in the range chart. One p only, so this pulse has no range limit and does not fade. The picture is stretched to fit, so angles on screen are not to scale. Scaled so the tilts can be seen: z₀ = 1, w₀ = 6, tilts near 0.3 rad. At Fig. 5 the tilts are 3,000 times smaller and the pattern is 19,000 times wider than it is long.</p>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
 <details><summary>Method, parameters and checks</summary>
 <p><b>Field.</b> Eq. 3.4: <code>f = exp(−b s/β) / [(z₀ + i(z−ct)) (s/β + a)^α]</code>, with <code>s = ρ²/(z₀ + i(z−ct)) − i(z+ct)</code>. Parameters are as printed in Fig. 5: z₀ = 1.667×10⁻³ cm, a = 1 cm, α = 1, b = 10¹⁰ cm⁻¹, β = 6×10¹⁵. They give w₀ = √(βz₀/b) = 31.6 cm, range βa/2 = 3×10¹⁵ cm and oscillation length πβ/b = 18.8 km. The paper's text gives β/2b as 1.0×10⁵ cm, which looks like a misprint; these parameters give 3×10⁵ cm. The on-axis curves are eq. 3.5 and its envelope 1/√(1 + (2z/βa)²). The Gaussian envelopes are 1/√(1 + (z/z_R)²) with z_R = πw₀²/λ.</p>
 <p><b>Energy.</b> Fields are the TE set of eq. 3.1c built from a Hertz potential (E_θ, H_ρ, H_z), using exact analytic derivatives checked against finite differences. The total energy at the Fig. 5 parameters matches the paper's closed form, eq. 3.2, to a ratio of 1.0002, and to within 3×10⁻⁴ at four other parameter sets (b from 10⁴ to 10¹⁰ cm⁻¹).</p>
-<p><b>Checks.</b> The wave-equation residual of eq. 3.4 is 2×10⁻¹⁰ to 2×10⁻⁹ of the individual terms, at random points and order-one parameters. The 50, 90 and 99% points move by under 0.1% when every grid is refined. All of it is in <code>analysis/localized/mps.py</code> in the inviscid repository, whose gates must pass before it writes this page's data.</p>
+<p><b>Checks.</b> The plane-wave sum is checked three ways: rebuilt pointwise against eq. 3.4, its energy against eq. 3.2 at six parameter sets, and its rms tilt against the measured flux angle. The wave-equation residual of eq. 3.4 is 2×10⁻¹⁰ to 2×10⁻⁹ of the individual terms, at random points and order-one parameters. The 50, 90 and 99% points move by under 0.1% when every grid is refined. All of it is in <code>analysis/localized/mps.py</code> in the inviscid repository, whose gates must pass before it writes this page's data.</p>
 <p><b>Sources.</b> R. W. Ziolkowski, <a href="https://doi.org/10.1103/PhysRevA.39.2005">Phys. Rev. A 39, 2005 (1989)</a> and <a href="https://doi.org/10.1063/1.526579">J. Math. Phys. 26, 861 (1985)</a>. E. T. Whittaker, <a href="https://doi.org/10.1007/BF01444290">Math. Ann. 57, 333 (1903)</a> and <a href="https://doi.org/10.1112/plms/s2-1.1.367">Proc. LMS (2) 1, 367 (1904)</a>. K. Reivelt and P. Saari, review, <a href="https://arxiv.org/abs/physics/0309079">arXiv:physics/0309079</a>.</p>
 </details>
 </div></section>
@@ -160,5 +187,43 @@ new MutationObserver(redraw).observe(document.documentElement,{attributes:true,a
 /* ledger */
 const rows=[['within ±z₀ and ρ < w₀',D.core1],['within ±10 z₀ and ρ < 10 w₀',D.core10],['within '+dist(D.median)+' along',.5],['within '+dist(D.p90)+' along',.9],['within '+dist(D.rmedian)+' across',.5],['within '+dist(D.rp90)+' across',.9],['within '+dist(D.rp99)+' across',.99]];
 document.getElementById('ledger').innerHTML=rows.map(([l,v])=>{const w=Math.max(0,(Math.log10(v)+12)/12*100);return`<div class="row"><span>${l}</span><span>${v<1e-3?sci(v):Math.round(v*100)+'%'}</span><div class="bar"><i style="width:${w.toFixed(1)}%"></i></div></div>`}).join('');
+
+/* plane-wave tilt chart */
+{const T=D.tilt,sv=document.getElementById('tilt'),uz=D.z0/D.w0*1e6;
+{const B=D.tilt.backs,e=x=>x>0.5?'almost all':sci(x);document.getElementById('backp').textContent=`The backward-moving cones, tilted more than 90°, carry ${sci(D.tilt.back)} of the energy here. That share is of order (z₀/w₀)⁶ = (bz₀/β)³, so one-way travel needs bz₀/β ≪ 1, not just β ≫ 1. With the same b, z₀ and a, it is ${e(B[1])} at β = 10⁸ and ${e(B[0])} at β = 10⁶.`;}
+document.getElementById('tiltcap').textContent=`Bars: computed share of energy per decade of tilt. Dashed: the Gamma(3) closed form. Median ${(T.q[2]*uz).toFixed(0)} µrad; half the energy lies between ${(T.q[1]*uz).toFixed(0)} and ${(T.q[3]*uz).toFixed(0)} µrad. Root-mean-square ${(T.rms*uz).toFixed(0)} µrad = 2z₀/w₀, the flux angle.`;
+function drawTilt(){const W=sv.clientWidth,H=sv.clientHeight,L=44,R=12,Tp=14,B=40;const lo=T.bins[0],hi=T.bins[T.bins.length-1];
+ const X=v=>L+(v-lo)/(hi-lo)*(W-L-R),ym=Math.max(...T.h)*1.12,Y=v=>Tp+(1-v/ym)*(H-Tp-B);
+ const ink=css('--ink'),mut=css('--mut'),em=css('--em'),emd=css('--emd'),pk=css('--pkd'),rule=css('--rule');let g='';
+ for(let i=0;i<T.h.length;i++){const x0=X(T.bins[i]),x1=X(T.bins[i+1]);g+=`<rect x="${x0}" y="${Y(T.h[i])}" width="${Math.max(0,x1-x0-.5)}" height="${H-B-Y(T.h[i])}" fill="${em}" opacity=".75"/>`}
+ let d='';for(let i=0;i<=200;i++){const l=lo+(hi-lo)*i/200,x=8*10**(-2*l),y=Math.LN10*x**3*Math.exp(-x);d+=(i?'L':'M')+X(l).toFixed(1)+' '+Y(y).toFixed(1)}
+ g+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ const vl=(v,c,t,dy)=>{const x=X(Math.log10(v));g+=`<line x1="${x}" x2="${x}" y1="${Tp}" y2="${H-B}" stroke="${c}" stroke-width="2"/><text x="${x+5}" y="${Tp+12+dy}" fill="${c}" font-size="12.5">${t}</text>`};
+ vl(T.q[2],emd,'median',0);vl(2,pk,'2z₀/w₀ (flux)',16);
+ g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="${rule}"/>`;
+ for(const v of [20,50,100,200,500,1000]){const l=Math.log10(v/uz);if(l<lo||l>hi)continue;g+=`<text x="${X(l)}" y="${H-B+16}" text-anchor="middle" fill="${mut}" font-size="12">${v}</text>`}
+ g+=`<text x="${W-R}" y="${H-6}" text-anchor="end" fill="${mut}" font-size="12">tilt, µrad</text><text x="${L-6}" y="${Tp+10}" text-anchor="end" fill="${mut}" font-size="12">share</text>`;
+ sv.innerHTML=g}
+new ResizeObserver(drawTilt).observe(sv);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawTilt);}
+/* cones animation (schematic: one p, z0 = 1, w0 = 6) */
+{const cv2=document.getElementById('cones'),nc=document.getElementById('nc'),ncv=document.getElementById('ncv'),pl=document.getElementById('play');
+const J0=x=>{x=Math.abs(x);if(x<8){const y=x*x;return(57568490574+y*(-13362590354+y*(651619640.7+y*(-11214424.18+y*(77392.33017+y*-184.9052456)))))/(57568490411+y*(1029532985+y*(9494680.718+y*(59272.64853+y*(267.8532712+y)))))}const z=8/x,y=z*z,xx=x-.785398164;return Math.sqrt(.636619772/x)*(Math.cos(xx)*(1+y*(-.1098628627e-2+y*(.2734510407e-4+y*(-.2073370639e-5+y*.2093887211e-6))))-z*Math.sin(xx)*(-.1562499995e-1+y*(.1430488765e-3+y*(-.6911147651e-5+y*(.7621095161e-6-y*.934935152e-7)))))};
+const p=1/36,z0=1,M=160,ks=[];for(let j=0;j<M;j++){const k=.01+j*(1.0-.01)/(M-1);ks.push({k,w:k*Math.exp(-k*k*z0/(4*p))/(2*p),kz:p-k*k/(4*p),om:p+k*k/(4*p)})}
+ks.sort((A,B)=>B.w-A.w);const nz=220,nx=110,Zh=60,Xh=24,img=new ImageData(nz,nx),off=document.createElement('canvas');off.width=nz;off.height=nx;const oc=off.getContext('2d');
+const jt=ks.map(c=>{const a=new Float32Array(nx);for(let i=0;i<nx;i++){const x=(i/(nx-1)*2-1)*Xh;a[i]=c.w*J0(c.k*x)}return a});
+const tot=ks.reduce((s,c)=>s+c.w,0);let t=-Zh,run=true,last=0;
+const rgb=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color.match(/\d+(\.\d+)?/g).slice(0,3).map(Number)};
+function frame(ts){const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;if(run){t+=dt*28;if(t>Zh)t=-Zh}
+ const n=+nc.value,cr=new Float32Array(n),ci=new Float32Array(n),buf=new Float32Array(nz*nx),pos=rgb('--em'),neg=rgb('--pkd'),bg=rgb('--bg');
+ for(let iz=0;iz<nz;iz++){const z=(iz/(nz-1)*2-1)*Zh;for(let j=0;j<n;j++){const ph=ks[j].kz*z+ks[j].om*t;cr[j]=Math.cos(ph)}
+  for(let i=0;i<nx;i++){let v=0;for(let j=0;j<n;j++)v+=jt[j][i]*cr[j];buf[i*nz+iz]=v}}
+ const sc=n===1?ks[0].w:tot*.6;for(let q=0;q<nz*nx;q++){let v=buf[q]/sc;const m=Math.min(1,Math.abs(v)**.75),c=v>=0?pos:neg;img.data[4*q]=bg[0]+(c[0]-bg[0])*m;img.data[4*q+1]=bg[1]+(c[1]-bg[1])*m;img.data[4*q+2]=bg[2]+(c[2]-bg[2])*m;img.data[4*q+3]=255}
+ oc.putImageData(img,0,0);const W=cv2.clientWidth,H=cv2.clientHeight,dp=devicePixelRatio||1;if(cv2.width!==W*dp){cv2.width=W*dp;cv2.height=H*dp}
+ const c=cv2.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.imageSmoothingEnabled=true;c.drawImage(off,0,0,W,H);
+ c.fillStyle=css('--ink');c.font='12.5px system-ui';c.textAlign='start';c.fillText('z = ct',Math.max(4,Math.min(W-50,(t/Zh+1)/2*W-18)),14);
+ requestAnimationFrame(frame)}
+nc.addEventListener('input',()=>ncv.textContent=nc.value);pl.addEventListener('click',()=>{run=!run;pl.textContent=run?'Pause':'Play'});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){run=false;t=0;pl.textContent='Play'}
+requestAnimationFrame(frame)}
 }</script>
 </body></html>
